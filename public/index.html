@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VITC Event Radar</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- Dynamic Gradient Background Elements -->
+  <div class="bg-gradient-orb bg-orb-1"></div>
+  <div class="bg-gradient-orb bg-orb-2"></div>
+  
+  <div class="app-container">
+    <!-- Navbar Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div>
+          <h1>VITC Event Radar</h1>
+          <p class="subtitle">Chennai campus · live event discovery</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn-icon" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <div id="auth-status-container" class="auth-status-container">
+          <button id="login-trigger-btn" class="btn-secondary">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Log In</span>
+          </button>
+        </div>
+        <button id="refresh-btn" class="btn-primary">
+          <i class="fa-solid fa-rotate"></i>
+          <span>Sync Events</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">// FIND YOUR NEXT THING</p>
+        <h2>Make your campus<br><em>count.</em></h2>
+        <p>One clear place to find workshops, competitions, cultural events, and every opportunity happening at VIT Chennai.</p>
+        <a href="#events-grid" class="hero-link">EXPLORE EVENTS <i class="fa-solid fa-arrow-down"></i></a>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <span>VITC</span><strong>01</strong><i class="fa-solid fa-bolt"></i>
+      </div>
+    </section>
+
+    <!-- Key Statistics Board -->
+    <section class="stats-board" aria-label="Event statistics">
+      <div class="stat-card">
+        <div class="stat-icon-wrapper blue">
+          <i class="fa-solid fa-calendar-days"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Total Events</span>
+          <span class="stat-val" id="stat-total">-</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrapper green">
+          <i class="fa-solid fa-ticket"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Free Events</span>
+          <span class="stat-val" id="stat-free">-</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrapper yellow">
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Open to External</span>
+          <span class="stat-val" id="stat-external">-</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Layout -->
+    <main class="main-layout">
+      <!-- Sidebar Filters -->
+      <aside class="filters-sidebar">
+        <p class="eyebrow filter-title">// DISCOVER</p>
+        <div class="filter-group">
+          <label for="search-input"><i class="fa-solid fa-magnifying-glass"></i> Search</label>
+          <input type="text" id="search-input" placeholder="Type event name or venue...">
+        </div>
+
+        <div class="filter-group">
+          <label for="club-filter"><i class="fa-solid fa-bookmark"></i> Category / Festival</label>
+          <select id="club-filter">
+            <option value="0">All Categories</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label><i class="fa-solid fa-user-tag"></i> Target Audience</label>
+          <div class="radio-pill-group">
+            <input type="radio" name="audience" id="aud-all" value="all" checked>
+            <label for="aud-all">All</label>
+            
+            <input type="radio" name="audience" id="aud-vit" value="vitian">
+            <label for="aud-vit">VITians Only</label>
+            
+            <input type="radio" name="audience" id="aud-ext" value="external">
+            <label for="aud-ext">External Open</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label><i class="fa-solid fa-indian-rupee-sign"></i> Entry Fee</label>
+          <div class="radio-pill-group">
+            <input type="radio" name="price" id="price-all" value="all" checked>
+            <label for="price-all">All</label>
+            
+            <input type="radio" name="price" id="price-free" value="free">
+            <label for="price-free">Free Only</label>
+            
+            <input type="radio" name="price" id="price-paid" value="paid">
+            <label for="price-paid">Paid Only</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="sort-select"><i class="fa-solid fa-arrow-down-wide-short"></i> Sort By</label>
+          <select id="sort-select">
+            <option value="date-asc">Date (Soonest first)</option>
+            <option value="date-desc">Date (Latest first)</option>
+            <option value="price-asc">Price (Low to High)</option>
+            <option value="price-desc">Price (High to Low)</option>
+            <option value="name-asc">Alphabetical (A-Z)</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- Event Grid View -->
+      <section class="events-section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">// LIVE FROM EVENTHUB</p>
+            <h2 id="results-count">Showing 0 Events</h2>
+          </div>
+          <div class="view-toggles">
+            <!-- Grid / List Switcher -->
+            <button id="view-grid" class="btn-icon active" title="Grid view"><i class="fa-solid fa-grip"></i></button>
+            <button id="view-list" class="btn-icon" title="List view"><i class="fa-solid fa-list"></i></button>
+          </div>
+        </div>
+
+        <!-- Loading spinner -->
+        <div id="loading-state" class="loading-state">
+          <div class="spinner"></div>
+          <p>Scraping live events from VIT Chennai EventHub...</p>
+        </div>
+
+        <!-- Empty state -->
+        <div id="empty-state" class="empty-state hidden">
+          <i class="fa-regular fa-calendar-times"></i>
+          <h3>No Events Found</h3>
+          <p>Try adjusting your search query, audience target, or category filter.</p>
+        </div>
+
+        <!-- Grid Container -->
+        <div id="events-grid" class="events-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Registration Guide & Detailed Event Modal -->
+  <div id="register-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-header-title">Event Information</h3>
+        <button id="modal-close" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Not logged in state -->
+        <div id="unauth-details-view">
+          <p>This event requires authentication to view full rules, coordinator details, and description. You can log in directly on this portal to unlock this information!</p>
+          <div style="margin: 1.5rem 0; text-align: center;">
+            <button id="modal-login-btn" class="btn-primary">
+              <i class="fa-solid fa-right-to-bracket"></i> Login Direct
+            </button>
+          </div>
+          <p>Or proceed directly to the official site:</p>
+          <div class="modal-info-box" style="margin-top: 1rem;">
+            <p><strong>Event ID (EID):</strong> <span id="modal-event-id">-</span></p>
+          </div>
+          <ol class="steps-list" style="margin-top: 1rem;">
+            <li>Click the button below to go to the official portal login.</li>
+            <li>Log in with your credentials (VTOP ID for VITians, or username/email for external participants).</li>
+            <li>Once logged in, look for the event: <strong id="modal-event-title">-</strong> to complete your payment and registration.</li>
+          </ol>
+        </div>
+
+        <!-- Authenticated state (Scraped Event Details Sheet) -->
+        <div id="auth-details-view" class="hidden">
+          <div id="details-loader" class="loading-state" style="padding: 1rem 0;">
+            <div class="spinner" style="width: 2rem; height: 2rem;"></div>
+            <p style="font-size: 0.85rem; margin-top: 0.5rem;">Fetching full rules & details...</p>
+          </div>
+          <div id="details-content-area" class="hidden">
+            <div class="details-section">
+              <h4 style="font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">Description & Rules</h4>
+              <p id="event-desc-text" style="font-size: 0.95rem; line-height: 1.5; color: var(--text-main);">-</p>
+            </div>
+            <div class="details-section" style="margin-top: 1.5rem;">
+              <h4 style="font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">Coordinators & Contacts</h4>
+              <ul id="event-coordinators-list" style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
+                <!-- Populate dynamically -->
+              </ul>
+            </div>
+            <div class="details-section" style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+              <p style="font-size: 0.9rem; color: var(--text-muted);"><i class="fa-solid fa-clock"></i> Schedule: <span id="event-schedule-text">-</span></p>
+              <p style="font-size: 0.9rem; color: var(--text-muted);"><i class="fa-solid fa-map-location-dot"></i> Venue: <span id="event-venue-text">-</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a id="modal-action-btn" href="https://eventhubcc.vit.ac.in/EventHub/" target="_blank" class="btn-primary">
+          Go to Official Portal <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Direct Login Modal -->
+  <div id="login-modal" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3>Login to EventHub</h3>
+        <button id="login-modal-close" class="modal-close-btn">&times;</button>
+      </div>
+      <form id="direct-login-form" class="modal-form">
+        <div id="login-error-alert" class="alert alert-danger hidden"></div>
+        
+        <div class="filter-group">
+          <label><i class="fa-solid fa-user-tag"></i> Login As</label>
+          <div class="radio-pill-group">
+            <input type="radio" name="login-type" id="login-vit" value="1" checked>
+            <label for="login-vit">VITian</label>
+            
+            <input type="radio" name="login-type" id="login-ext" value="2">
+            <label for="login-ext">External User</label>
+          </div>
+        </div>
+
+        <div class="filter-group" style="margin-top: 1rem;">
+          <label for="login-username"><i class="fa-solid fa-user"></i> Username / VTOP ID</label>
+          <input type="text" id="login-username" placeholder="VTOP ID or Nick Name" required>
+        </div>
+
+        <div class="filter-group" style="margin-top: 1rem;">
+          <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="login-password" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.5rem; justify-content: center;">
+          <span>Log In</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- User Account Profile Drawer / Modal -->
+  <div id="account-modal" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width: 700px; width: 90%;">
+      <div class="modal-header">
+        <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fa-solid fa-id-card" style="color: var(--primary);"></i>
+          <span>My EventHub Account</span>
+        </h3>
+        <button id="account-modal-close" class="modal-close-btn">&times;</button>
+      </div>
+      
+      <!-- Account Dashboard Tabs -->
+      <div class="account-tabs">
+        <button class="account-tab-btn active" data-tab="profile">
+          <i class="fa-solid fa-user-gear"></i> Profile Details
+        </button>
+        <button class="account-tab-btn" data-tab="events">
+          <i class="fa-solid fa-list-check"></i> Registered Events
+        </button>
+        <button class="account-tab-btn" data-tab="teams">
+          <i class="fa-solid fa-people-group"></i> Team Creation
+        </button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="account-tab-body">
+        <!-- Loader state -->
+        <div id="account-loader" class="loading-state" style="padding: 2rem 0;">
+          <div class="spinner" style="width: 2.5rem; height: 2.5rem;"></div>
+          <p>Syncing account details from VIT Chennai EventHub...</p>
+        </div>
+
+        <!-- 1. Profile Details Tab -->
+        <div id="tab-profile" class="tab-pane">
+          <div class="profile-details-grid">
+            <div class="profile-detail-card">
+              <span class="detail-card-label">VTOP Registration ID</span>
+              <span class="detail-card-value" id="profile-id-val">-</span>
+            </div>
+            <div class="profile-detail-card">
+              <span class="detail-card-label">Full Name</span>
+              <span class="detail-card-value" id="profile-name-val">-</span>
+            </div>
+            <div class="profile-detail-card">
+              <span class="detail-card-label">Email ID</span>
+              <span class="detail-card-value" id="profile-email-val">-</span>
+            </div>
+            <div class="profile-detail-card">
+              <span class="detail-card-label">Contact Number</span>
+              <span class="detail-card-value" id="profile-phone-val">-</span>
+            </div>
+            <div class="profile-detail-card" style="grid-column: span 2;">
+              <span class="detail-card-label">Institution / College</span>
+              <span class="detail-card-value" id="profile-college-val">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Registered Events Tab -->
+        <div id="tab-events" class="tab-pane hidden">
+          <div class="table-responsive">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Event Name</th>
+                  <th>Team Name</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="registered-events-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+          <div id="empty-registered-events" class="empty-state hidden" style="padding: 1.5rem 0;">
+            <i class="fa-regular fa-folder-open" style="font-size: 2rem;"></i>
+            <p style="font-size: 0.9rem;">No registered events found.</p>
+          </div>
+        </div>
+
+        <!-- 3. Team Creation Tab -->
+        <div id="tab-teams" class="tab-pane hidden">
+          <!-- Existing Teams -->
+          <div class="teams-section-header">
+            <h4>Your Teams</h4>
+          </div>
+          <div class="table-responsive" style="margin-bottom: 1.5rem;">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Team ID</th>
+                  <th>Leader Name</th>
+                  <th>Members</th>
+                </tr>
+              </thead>
+              <tbody id="existing-teams-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+          <div id="empty-teams-view" class="empty-state hidden" style="padding: 1rem 0; margin-bottom: 1rem;">
+            <i class="fa-solid fa-users-slash" style="font-size: 1.8rem; color: var(--text-muted);"></i>
+            <p style="font-size: 0.85rem;">No active teams found. Create one below.</p>
+          </div>
+
+          <!-- Create Team Form -->
+          <div class="create-team-box">
+            <div class="teams-section-header">
+              <h4>Create New Team</h4>
+            </div>
+            <form id="create-team-form" class="modal-form" style="margin-top: 0.5rem;">
+              <div class="filter-group">
+                <label for="new-team-name"><i class="fa-solid fa-users"></i> Team Name</label>
+                <input type="text" id="new-team-name" placeholder="Enter a unique team name" required>
+              </div>
+              <div class="filter-group" style="margin-top: 1rem;">
+                <label for="target-team-event"><i class="fa-solid fa-calendar-check"></i> Choose Event</label>
+                <select id="target-team-event" required>
+                  <option value="" disabled selected>Select a registered event</option>
+                  <!-- Dynamically populated with registered events -->
+                </select>
+              </div>
+              <button type="submit" class="btn-primary" style="margin-top: 1rem; width: 100%; justify-content: center;">
+                <span>Create Team</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

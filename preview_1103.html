@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html>
+  <head>
+ 
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Event Hub</title>
+  </head>
+  <style>
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Helvetica, Arial, sans-serif; 
+}
+
+body,
+input {
+  font-family: "Poppins", sans-serif;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  background-color: #a9bfab;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+form #forgotDiv{
+  display: flex;
+  width: 300px;
+  justify-content: space-between;
+}
+
+form a{
+  /* text-decoration: none; */
+  color: #292f56;
+}
+
+.forms-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+/* .signin-signup{
+  background-color: brown;
+} */
+
+.signin-signup,.external-login  {
+  /* position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  left: 75%;
+  width: 50%;
+  transition: 1s 0.7s ease-in-out;
+  display: grid;
+  grid-template-columns: 1fr;
+  z-index: 5; */
+
+        position: absolute;
+        left: 65%;
+        width: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        transition: 0.7s ease-in-out;
+        display: grid;
+        grid-template-columns: 1fr;
+        z-index: 5;
+}
+
+.external-login {
+  left: 100%;
+  /* background-color: #333; */
+  opacity: 0;
+}
+.external-login form h2,.signin-signup form h2{
+  text-align: center;
+} 
+
+.external-login form #newUser{
+  display: flex;
+  text-align: center;
+}
+
+form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0rem 5rem;
+  transition: all 0.2s 0.7s;
+  overflow: hidden;
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+
+
+form.sign-up-form {
+  opacity: 0;
+  z-index: 1;
+  /* overflow-y:scroll ; */
+}
+
+form.sign-in-form {
+  z-index: 2;
+}
+
+.title {
+  font-size: 2.2rem;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.input-field {
+  max-width: 380px;
+  width: 100%;
+  background-color: #f0f0f0;
+  margin: 10px 0;
+  height: 45px;
+  border-radius: 55px;
+  display: grid;
+  grid-template-columns: 15% 85%;
+  padding: 0 0.4rem;
+  position: relative;
+}
+
+.input-field i {
+  text-align: center;
+  line-height: 55px;
+  color: #acacac;
+  transition: 0.5s;
+  font-size: 1.1rem;
+}
+
+.input-field input ,.input-field select{
+  background: none;
+  outline: none;
+  border: none;
+  line-height: 1;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.input-field input::placeholder {
+  color: #aaa;
+  font-weight: 500;
+}
+.input-field select::placeholder {
+  color: #aaa;
+  font-weight: 500;
+}
+
+.social-text {
+  padding: 0.7rem 0;
+  font-size: 1rem;
+}
+
+.social-media {
+  display: flex;
+  justify-content: center;
+}
+
+.social-icon {
+  height: 46px;
+  width: 46px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 0.45rem;
+  color: #333;
+  border-radius: 50%;
+  border: 1px solid #333;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+
+.social-icon:hover {
+  color: #292f56;
+  border-color: #292f56;
+}
+
+.btn {
+  width: 150px;
+  background-color: #292f56;
+  border: none;
+  outline: none;
+  height: 49px;
+  border-radius: 49px;
+  color: #a9bfab;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin: 10px 0;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.btn:hover {
+  background-color: #292f56;
+}
+.panels-container {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.container:before {
+  content: "";
+  position: absolute;
+  height: 1925px;
+  width: 2000px;
+  top: -10%;
+  right: 48%;
+  transform: translateY(-50%);
+  /* background-image: linear-gradient(-45deg, #292f56b0 0%, #007598a9 100%); */
+  background-image: linear-gradient(-45deg, #292f56 0%, #007498 100%); 
+  transition: 1.8s ease-in-out;
+  border-radius: 50%;
+  z-index: 6;
+}
+
+.image {
+	display:none;
+  width: 100%;
+  /* height:50%; */
+  transition: transform 1.1s ease-in-out;
+  transition-delay: 0.4s;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-around;
+  text-align: center;
+  z-index: 6;
+}
+
+.left-panel {
+  pointer-events: all;
+  padding: 3rem 17% 2rem 12%;
+}
+
+.right-panel {
+  pointer-events: none;
+  padding: 3rem 12% 2rem 17%;
+}
+
+.panel .content {
+  color: #a9bfab;
+  transition: transform 0.9s ease-in-out;
+  transition-delay: 0.6s;
+}
+
+.panel h3 {
+  font-weight: 600;
+  line-height: 1;
+  font-size: 1.5rem;
+}
+
+.panel p {
+  font-size: 0.95rem;
+  padding: 0.7rem 0;
+}
+
+.btn.transparent {
+  margin: 0;
+  background: none;
+  border: 2px solid #a9bfab;
+  width: 130px;
+  height: 41px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.right-panel .image,
+.right-panel .content {
+  transform: translateX(800px);
+}
+
+/* ANIMATION */
+
+.container.sign-up-mode:before {
+  transform: translate(100%, -50%);
+  right: 52%;
+}
+
+.container.sign-up-mode .left-panel .image,
+.container.sign-up-mode .left-panel .content {
+  transform: translateX(-800px);
+}
+
+.container.sign-up-mode .signin-signup {
+  left: 25%;
+}
+
+.container.sign-up-mode form.sign-up-form {
+  opacity: 1;
+  z-index: 2;
+}
+
+.container.sign-up-mode form.sign-in-form {
+  opacity: 0;
+  z-index: 1;
+}
+
+.container.sign-up-mode .right-panel .image,
+.container.sign-up-mode .right-panel .content {
+  transform: translateX(0%);
+}
+
+.container.sign-up-mode .left-panel {
+  pointer-events: none;
+}
+
+.container.sign-up-mode .right-panel {
+  pointer-events: all;
+
+}
+
+.external-btn {
+        margin-top: 20px;
+        background: none;
+        border: 2px solid #292f56;
+        color: #292f56;
+      }
+
+      .external-btn:hover {
+        background-color: #292f56;
+        color: #a9bfab;
+      }
+
+      .container.external-mode .signin-signup {
+        left: -100%;
+        /* transition: transform 0.9s ease-in-out; */
+        opacity: 0;
+      }
+
+      .container.external-mode .external-login {
+        /* margin-top: 400px; */
+        left: 70%;
+        /* transition: transform 2s ease-in-out; */
+        opacity: 1;
+      }
+
+
+
+@media (max-width: 870px) {
+  .container {
+    min-height: 800px;
+    height: 100vh;
+  }
+  .signin-signup {
+    width: 100%;
+    top: 95%;
+    transform: translate(-50%, -100%);
+    transition: 1s 0.8s ease-in-out;
+  }
+
+  .external-login{
+          width: 100%;
+          left: 50%;
+          margin-right: -500px;
+          /* background-color: #04befe; */
+          transform: translate(-50%, -100%);
+          transition: 0.8s ease-in-out;
+  }
+
+  .signin-signup
+         {
+          width: 100%;
+          left: 50%;
+          transform: translate(-50%, -100%);
+          transition: 0.8s ease-in-out;
+        }
+
+        .container.external-mode .signin-signup {
+          left: -100%;
+          opacity: 0;
+        }
+
+        .container.external-mode .external-login {
+            margin-top: 400px;
+          left: 50%;
+          opacity: 1;
+        }
+
+  .signin-signup,
+  .container.sign-up-mode .signin-signup {
+    left: 50%;
+  }
+
+  .panels-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 2fr 1fr;
+  }
+
+  .panel {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 2.5rem 8%;
+    grid-column: 1 / 2;
+  }
+
+  .right-panel {
+    grid-row: 3 / 4;
+  }
+
+  .left-panel {
+    grid-row: 1 / 2;
+  }
+
+  .image {
+    width: 200px;
+    transition: transform 0.9s ease-in-out;
+    transition-delay: 0.6s;
+  }
+
+  .panel .content {
+    padding-right: 15%;
+    transition: transform 0.9s ease-in-out;
+    transition-delay: 0.8s;
+  }
+
+  .panel h3 {
+    font-size: 1.2rem;
+  }
+
+  .panel p {
+    font-size: 0.7rem;
+    padding: 0.5rem 0;
+  }
+
+  .btn.transparent {
+    width: 110px;
+    height: 35px;
+    font-size: 0.7rem;
+  }
+
+  .container:before {
+    width: 1500px;
+    height: 1500px;
+    transform: translateX(-50%);
+    left: 30%;
+    bottom: 68%;
+    right: initial;
+    top: initial;
+    transition: 2s ease-in-out;
+  }
+
+  .container.sign-up-mode:before {
+    transform: translate(-50%, 100%);
+    bottom: 32%;
+    right: initial;
+  }
+
+  .container.sign-up-mode .left-panel .image,
+  .container.sign-up-mode .left-panel .content {
+    transform: translateY(-300px);
+  }
+
+  .container.sign-up-mode .right-panel .image,
+  .container.sign-up-mode .right-panel .content {
+    transform: translateY(0px);
+  }
+
+  .right-panel .image,
+  .right-panel .content {
+    transform: translateY(300px);
+  }
+
+  .container.sign-up-mode .signin-signup {
+    top: 5%;
+    transform: translate(-50%, 0);
+  }
+  footer{
+    margin-bottom: -150px;
+  }
+}
+
+@media (max-width: 570px) {
+  form {
+    padding: 0 1.5rem;
+  }
+
+  .image {
+    display: none;
+  }
+  .panel .content {
+    padding: 0.5rem 1rem;
+  }
+  .container {
+    padding: 1.5rem;
+  }
+
+  .container:before {
+    bottom: 72%;
+    left: 50%;
+  }
+
+  .container.sign-up-mode:before {
+    bottom: 23%;
+    left: 50%;
+  }
+  footer{
+    margin-bottom: -40px;
+  }
+}
+@media  (max-width:375px){
+  .container.sign-up-mode:before {
+    bottom: 20%;
+    left: 50%;
+  }
+  
+  footer{
+    margin-bottom: -190px;
+  }
+}
+@media (max-width:360px){
+  footer{
+    margin-bottom: -115px;
+  }
+}
+
+#loadingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5); /* semi-transparent black */
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  border: 8px solid #f3f3f3;
+  border-top: 8px solid #3498db;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: #292f56;
+    color: #a9bfab;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+
+  </style>
+  <body>
+    <div class="container">
+      <div class="forms-container">
+        <!-- Existing Login and Signup Forms -->
+        <div class="signin-signup">
+          <form action="/EventHub/mainDashboard" autocomplete="off" method="POST" class="sign-in-form">
+			<input type="hidden" value="1" id="validateVitian" name="validateVitian">
+			<input type="hidden" value="" id="errorMsg"/>
+				<script>
+									/*<![CDATA[*/
+
+									var message = document
+											.getElementById("errorMsg").value;
+									/* var success = document
+											.getElementById("successMsg").value; */
+
+									/* if (message != "") {
+										swal(message, "", "error");
+									} */
+
+									if (message != "") {
+										Swal.fire({
+											  title: "Invalid!",
+											  text: message,
+											  icon: "error"
+											});
+									}
+									//}				 				
+
+									/*]]>*/
+								</script>
+            <h2 class="title">VITian</h2>
+            <div class="input-field">
+              <i class="fas fa-user"></i>
+              <input type="text" id="username" name="username" onkeyup="this.value = this.value.toUpperCase()" placeholder="VTOP ID/Nick Name">
+            </div>
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="password" name="password" placeholder="Password">
+            </div>
+            <input type="submit" value="Login" class="btn solid" />
+            <div id="forgotDiv" >
+              <a href="https://vtopcc.vit.ac.in/vtop/login" target="_blank">
+                Forgot Password</a>
+            <a href="#" id="external-login-btn">
+              External Login </a>
+            </div>            
+          </form>
+				
+			<form id="registration" class="sign-up-form" >
+			
+            <h2 class="title">Sign up</h2>
+            <div id="newUser"><span>Already have an account?</span>&nbsp; &nbsp;<a href="#" id="external-login-btn">Click here</a></div>
+			<p style="color: red;">*Details Used for Certificate</p>
+            <div class="input-field">
+              <i class="fas fa-user"></i>              
+              <input type="text" id="regName" name="regName" placeholder="Participant Name" required/>
+            </div>
+            <div class="input-field">
+              <i class="fas fa-envelope"></i>                            
+            <select id="participantType" name="participantType" required>
+            <option value="">--Participant Type--</option>
+			<option value="1">Academician-External</option>
+			<option value="2">Author-External</option>
+			<option value="3">Coauth	or-External</option>
+			<option value="5">Industry-External</option>
+			<option value="7">Non-Author Participation-External</option>
+			<option value="8">Additional Author-External</option>
+			<option value="12">Foreign Academician-External</option>
+			<option value="13">Foreign Author-External</option>
+			<option value="14">Foreign Industry Personnel-External</option>
+			<option value="15">Foreign Participant/Student-External</option>
+			<option value="16">Faculty-External</option>
+			<option value="17">Research Scholar-External</option>
+			<option value="18">Non Teaching Staff-External</option>
+			<option value="19">UG Student-External</option>
+			<option value="20">PG Student-External</option>
+			<option value="21">Participation Only</option>
+			<option value="22">Foreign Delegates</option>
+			<option value="23">VIT Alumni</option>
+			<option value="24">EPJ Publications</option>
+            </select>              
+            </div>
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input type="text" id="regNumber" name="regNumber" onchange="validateUser()" placeholder="Create Username" required/>
+            </div>
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Phone Number" pattern="[0-9]{10}" required/>
+            </div>
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input type="email" id="regEmailRegister" onchange="validateEmail()" name="regEmailRegister" placeholder="E-Mail" required/>
+            </div>
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input type="text" id="regCollege" name="regCollege" placeholder="College Name" required/>
+            </div>
+            <input type="button" class="btn" onclick="createNewAccount()" value="Sign up" />
+          </form>
+        </div>
+
+        <!-- External Participant Login Form -->
+        <div class="external-login" id="nonVitianLoginDiv">
+          <form class="external-login-form" id="nonVitianLogin" name="nonVitianLogin" method="POST" autocomplete="off"
+								action="/EventHub/mainDashboard">
+			<input type="hidden" value="2" id="validateNonVitian" name="validateVitian">
+			<input type="hidden" value="" id="userErrorMsg"/>
+				<script>
+									/*<![CDATA[*/
+
+									var message = document
+											.getElementById("userErrorMsg").value;
+									/* var success = document
+											.getElementById("successMsg").value; */
+
+									/* if (message != "") {
+										swal(message, "", "error");
+									} */
+
+									if (message != "") {
+										Swal.fire({
+											  title: "Invalid!",
+											  text: message,
+											  icon: "error"
+											});
+									}
+									//}				 				
+
+									/*]]>*/
+								</script>
+		<input type="hidden" id="passwordMsg" value=""/>
+        <script>
+									/*<![CDATA[*/
+
+									var message = document.getElementById("passwordMsg").value;
+									/* var success = document
+											.getElementById("successMsg").value; */
+
+									/* if (message != "") {
+										swal(message, "", "error");
+									} */
+
+									if (message != "") {
+										Swal.fire({
+											  title: "Password Reset Successfull!",
+											  text: message,
+											  icon: "success"
+											});
+									}
+									//}				 				
+
+									/*]]>*/
+								</script>					
+            <h2 class="title">External Participant Login</h2>
+            <div id="newUser"><span>Register if you are </span>&nbsp; &nbsp;<a href="#" id="sign-up-btn1">New User</a></div>
+            <div class="input-field">
+              <i class="fas fa-user"></i>
+              <input type="text" id="nonVitianEmail" name="username" placeholder="Enter Username"/>
+            </div>
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="nonVitianPassword" name="password" placeholder="Password"/>
+            </div>
+            <input type="submit" value="Login" class="btn solid" />
+            <div id="forgotDiv" >
+              <a href="/EventHub/participantForgotPassword">
+                Forgot Password</a>
+                <a href="#" onclick="externalForgotPassword()"></a>
+                <a href="#" id="back-to-login-btn">
+                  VITian?
+                </a>
+            </div>
+            
+          </form>
+          <br>
+          <br>
+         <br>
+        </div>
+       </div>
+
+      <div class="panels-container">
+        <div class="panel left-panel">
+          <div class="content">
+          	<h3><a href="#" style="text-decoration:none; color: #a9bfab">VIT Event Hub</a></h3>
+            <h3>New User ?</h3>            
+            <button class="btn transparent" id="sign-up-btn2">
+              Sign up
+            </button>
+            <p>
+            <a style="color: #a9bfab;font-weight: 10px;" href="/EventHub/">Back to Home</a>
+            </p>
+          </div>
+          <img src="assets/img/loginimage.png" class="image" alt="VIT logo" />
+        </div>
+        <div class="panel right-panel">
+          <div class="content">
+         	<h3><a href="#" style="text-decoration:none; color: #a9bfab">VIT Event Hub</a></h3>
+            <h3>One of VIT ?</h3>            
+            <button class="btn transparent" id="sign-in-btn">
+              Sign in
+            </button>
+            <p>
+            <a style="color: #a9bfab;font-weight: 10px;" href="/EventHub/">Back to Home</a>
+            </p>
+          </div>
+          <img src="assets/img/registerImage.png" class="image" alt="VIT logo" />
+        </div>
+      </div>
+    </div>
+    <div id="loadingOverlay" style="display: none;">
+  <div class="spinner"></div>
+</div>
+    
+    <footer>
+      <p>&copy; 2025 All rights reserved | Software Development Cell - VIT Chennai - 600127</p>
+    </footer>
+    <script >
+
+
+
+const sign_in_btn = document.querySelector("#sign-in-btn");
+const sign_up_btns1 = document.querySelector("#sign-up-btn1");
+const sign_up_btns2 = document.querySelector("#sign-up-btn2");
+// Select all sign-up buttons
+const container1 = document.querySelector(".container");
+
+// Apply event listener to all sign-up buttons
+sign_up_btns1.addEventListener("click", () => {
+    container1.classList.add("sign-up-mode");
+    container1.classList.remove("external-mode"); // Ensure external-mode is removed
+    document.getElementById("nonVitianLoginDiv").style.display="none";
+  });
+sign_up_btns2.addEventListener("click", () => {
+    container1.classList.add("sign-up-mode");
+    container1.classList.remove("external-mode"); // Ensure external-mode is removed
+    document.getElementById("nonVitianLoginDiv").style.display="none";
+  });
+
+
+sign_in_btn.addEventListener("click", () => {
+  container1.classList.remove("sign-up-mode");
+  container1.classList.remove("external-mode"); // Ensure external-mode is removed when signing in
+});
+
+const external_login_btn = document.querySelectorAll("#external-login-btn");
+const back_to_login_btn = document.querySelector("#back-to-login-btn");
+
+external_login_btn.forEach((btn) => {
+btn.addEventListener("click", () => {
+  container1.classList.add("external-mode");
+  container1.classList.remove("sign-up-mode");
+  document.getElementById("nonVitianLoginDiv").style.display='inline';
+});
+});
+
+back_to_login_btn.addEventListener("click", () => {
+  container1.classList.remove("external-mode");
+});
+
+
+
+function participantForgotPassword(){
+	 var xhttp = new XMLHttpRequest();
+	    /* xhttp.onreadystatechange = function () {
+	        if (this.readyState === 4 && this.status === 200) {
+	            //document.getElementById("forgotPasswordMsg").innerHTML = this.responseText;
+	        }
+	    }; */
+	    xhttp.open("GET", "/EventHub/participantForgotPassword", true);
+	    xhttp.send();
+}
+
+function forgotform() {
+	 
+	var myform = document.getElementById("forgotPasswordForm");
+	var fd = new FormData(myform);		
+	var resetEmail = document.getElementById("resetEmail").value;		
+	if (resetEmail == '') {
+		document.getElementById("resetEmailErr").style.display = "inline";
+		return false;
+	}else if (resetEmail != '') {
+		document.getElementById("resetEmailErr").style.display = "none";
+	}		
+    var xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function () {
+        if (this.readyState === 4 && this.status === 200) {
+            document.getElementById("forgotPasswordMsg").innerHTML = this.responseText;
+        }
+    };
+    xhttp.open("GET", "/EventHub/sendingEmailForForgotPassword?resetEmail="+resetEmail, true);
+    xhttp.send();
+}
+
+function validateUser() {
+	//alert("hlo");
+	var regNumber = document.getElementById("regNumber").value;
+	
+	if (regNumber.includes(" ")) {
+		Swal.fire({
+			  title: "Invalid!",
+			  text: "Space is not allowed for the username",
+			  icon: "error"
+			});
+		document.getElementById("regNumber").value="";
+		false;
+	}
+	
+	// AJAX call to fetch data based on selected value
+	var xhr = new XMLHttpRequest();
+	xhr.open("GET", "/EventHub/validateUser?regNo=" + regNumber, true);
+	xhr.onreadystatechange = function() {
+		if (xhr.readyState === 4 && xhr.status === 200) {
+			var data = JSON.parse(xhr.responseText);
+			if(data=='1'){
+				document.getElementById("regNumber").value = "";
+				Swal.fire({
+					  title: "Invalid!",
+					  text: "External ID already in use",
+					  icon: "error"
+					});
+			}else if (data=='2') {
+				document.getElementById("regNumber").value = "";
+				Swal.fire({
+					  title: "Invalid!",
+					  text: "External ID already in use",
+					  icon: "error"
+					});
+			}
+		}
+	};
+	xhr.send();
+}
+
+function validateEmail() {
+	var regEmailRegister = document.getElementById("regEmailRegister").value;
+	var regNumber = document.getElementById("regNumber").value;
+
+	// AJAX call to fetch data based on selected value
+	var xhr = new XMLHttpRequest();
+	xhr.open("GET", "/EventHub/validateEmail?email=" + regEmailRegister+ "&regNo=" + regNumber, true);
+	xhr.onreadystatechange = function() {
+		if (xhr.readyState === 4 && xhr.status === 200) {
+			var data = JSON.parse(xhr.responseText);
+			if(data=='1'){
+				document.getElementById("regEmailRegister").value = "";
+				Swal.fire({
+					  title: "Invalid!",
+					  text: "Email ID already in use",
+					  icon: "error"
+					});
+			}else if (data=='2') {
+				document.getElementById("regEmailRegister").value = "";
+				Swal.fire({
+					  title: "Invalid!",
+					  text: "Email ID already in use",
+					  icon: "error"
+					});
+			}
+		}
+	};
+	xhr.send();
+}
+
+function createNewAccount() {
+	//alert("hlo");
+	var myform = document.getElementById("registration");
+	var fd = new FormData(myform);
+	var regName = document.getElementById("regName").value;
+	var participantType=document.getElementById('participantType').value;
+	var regNumber = document.getElementById("regNumber").value;
+	var phoneNumber = document.getElementById("phoneNumber").value;
+	var regEmailRegister = document.getElementById("regEmailRegister").value;
+	var regCollege = document.getElementById("regCollege").value;
+	if (regName == '') {
+		Swal.fire({
+			  title: "Required!",
+			  text: "Participant Name required",
+			  icon: "error"
+			});
+		return false;
+	}
+	if(participantType==''){
+		Swal.fire({
+			  title: "Required!",
+			  text: "Kindly choose Participant type",
+			  icon: "error"
+			});
+		return false;
+	}
+	if (regNumber == '') {
+		document.getElementById("regNumberErr").style.display = "none";
+		Swal.fire({
+			  title: "Required!",
+			  text: "Username required",
+			  icon: "error"
+			});
+		return false;
+	}		
+	if (phoneNumber == '') {
+		Swal.fire({
+			  title: "Required!",
+			  text: "Phone Number required",
+			  icon: "error"
+			});
+		return false;
+	}		
+	if (regEmailRegister == '') {
+		document.getElementById("regEmailRegisterErr").style.display = "none";
+		Swal.fire({
+			  title: "Required!",
+			  text: "Email ID required",
+			  icon: "error"
+			});
+		return false;
+	}		
+	if (regCollege == '') {
+		document.getElementById("regCollegeErr").style.display = "inline";
+		Swal.fire({
+			  title: "Required!",
+			  text: "College Name required",
+			  icon: "error"
+			});
+		return false;
+	}
+	
+    var xhttp = new XMLHttpRequest();
+    document.getElementById("loadingOverlay").style.display = "flex";
+    xhttp.open("GET", "/EventHub/createNewAccountDetails?regName=" + regName+ "&participantType=" + participantType+"&regNumber="+regNumber+"&phoneNumber="+phoneNumber+"&regEmailRegister="+regEmailRegister+"&regCollege="+regCollege, true);
+    xhttp.onreadystatechange = function () {
+        if (this.readyState === 4 && this.status === 200) {
+        	document.getElementById("loadingOverlay").style.display = "none";
+            //alert("success");
+            if(this.responseText==1){
+            	Swal.fire({
+        			  title: "Success!",
+        			  text: "Your Account Creation is successful, login credentials are sent to your registered Emailid, kindly check",
+        			  icon: "success"
+        			}).then(()=>{
+        			const container2 = document.querySelector(".container");
+        			/* container2.classList.remove='container external-mode'; */
+        		container2.classList.remove("sign-up-mode");
+        		container2.classList.add("external-mode");
+        		document.getElementById("nonVitianLoginDiv").style.display='inline';
+                document.getElementById("regName").value="";
+          		document.getElementById("participantType").value="";
+                document.getElementById("regNumber").value="";
+          		document.getElementById("phoneNumber").value="";
+          		document.getElementById("regEmailRegister").value="";
+          		document.getElementById("regCollege").value="";
+        			});
+            }else if(this.responseText==2){            
+            Swal.fire({
+  			  title: "Invalid!",
+  			  text: "Email ID or Registration No already exists...",
+  			  icon: "error"
+  			}).then(()=>{
+  			const container2 = document.querySelector(".container");
+  			/* container2.classList.remove='container external-mode'; */
+  			container2.classList.remove("sign-up-mode");
+  		    container2.classList.add("external-mode");
+  			document.getElementById("nonVitianLoginDiv").style.display='inline';
+            document.getElementById("regName").value="";
+    		document.getElementById("participantType").value="";
+            document.getElementById("regNumber").value="";
+    		document.getElementById("phoneNumber").value="";
+    		document.getElementById("regEmailRegister").value="";
+    		document.getElementById("regCollege").value="";
+  			});
+            }
+        }
+    };
+    xhttp.send(fd);
+}
+    </script>
+  </body>
+</html> 

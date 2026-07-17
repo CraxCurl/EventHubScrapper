@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Hub</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link rel="icon" href="images/favicon.ico"></link>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+	integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+	crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+<style>
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+	font-family: 'Times New Roman', Times, serif;
+}
+
+:root { 
+--dark-blue: #071952; 
+--dark-green: #a9bfab; 
+--green: #a9bfab; 
+--yellow: #F2F7A1;
+}
+
+body {
+	background-color: #DBDBDB;
+}
+
+#navbar {
+	position: sticky;
+	top: 0;
+	left: 0;
+	z-index: 100;
+	padding: .5rem 5rem;
+	box-shadow: 5px 5px 20px rgba(0, 0, 0, .5);
+	/* background-color: var(--dark-blue); */
+	background-color: #2C3E50;
+}
+
+.navbar-brand {
+	font-size: 25px;
+	font-weight: 800;
+	color: var(--yellow);
+}
+
+.navbar-toggler {
+	color: var(--yellow);
+	background-color: var(--yellow);
+	font-size: medium;
+}
+
+#navbarSupportedContent a {
+	color: white !important;
+	border-bottom: 2px solid transparent;
+}
+
+#navbarSupportedContent a:hover {
+	border-bottom: 2px solid var(--yellow);
+}
+
+#navbarSupportedContent button {
+	background: var(--yellow);
+	width: 5rem;
+	border-radius: 5px;
+}
+
+form section {
+	width: 100%;
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	/* align-items: center; */
+}
+
+form .signin {
+	background-color: var(--yellow);
+	color: black;
+	font-weight: 400;
+}
+
+form .signin:hover {
+	background-color: var(--dark-blue);
+	color: var(--yellow);
+	transform: scale(2px);
+	font-weight: 500;
+}
+
+#home {
+	/* background-image: linear-gradient(var(--dark-green), var(--green)); */
+	background-color: #A8C0A8;
+	box-shadow: 5px 5px 20px rgba(0, 0, 0, .5);
+	padding: 3rem 1rem;
+	text-align: center;
+}
+
+/* 
+ #events {
+    background-color: #3f3f5b;
+}  */
+form #events h1 {
+	font-size: 40px;
+	letter-spacing: 2px;
+	font-weight: 600;
+}
+
+form #events img {
+	padding-top: 5px;
+	height: 200px;
+	width: 200px;
+}
+
+form #events .card:hover {
+	box-shadow: inset 5px 5px 20px rgba(0, 0, 0, .3);
+}
+
+form #events .card {
+	padding-top: 5px;
+	padding: 5px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between; /* Pushes the button to the bottom */
+	height: 100%; /* Ensures the card takes full height */
+	color: white;
+	background-color: #2C3E50;
+	border: none !important;
+	box-shadow: 15px 20px 20px rgba(0, 0, 0, .2);
+	/* border-radius: 20px !important; */
+	overflow: hidden;
+}
+
+form #events .card-body {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	/* Distributes space between content and the button */
+	flex-grow: 1; /* Allows card-body to stretch */
+}
+
+form #events .card a {
+	align-self: center; /* Centers the button horizontally */
+	margin-top: auto; /* Ensures the button moves to the bottom */
+}
+
+form .noEvents {
+	color: var(--dark-blue);
+	font-weight: 500;
+	font-size: 30px;
+}
+
+.card-element-hidden {
+	display: none;
+}
+
+.card-body #details {
+	display: flex;
+	justify-content: space-between;
+	padding: 5px;
+}
+
+#home h1 {
+	font-size: 2.5rem;
+	color: white;
+}
+
+#home p {
+	color: white;
+	font-size: 1.2rem;
+	margin-bottom: 1.5rem;
+}
+
+.input-group select {
+	width: 500px;
+}
+
+.input-group {
+	/* background-color: var(--dark-blue); */
+	color: var(--yellow);
+	justify-content: center;
+	align-items: center;
+	transform: scale(1.05);
+	font-weight: 500;
+}
+
+.input-group button {
+	color: #088395;
+	background-color: #F2F7A1;
+}
+
+/* Responsive Design */
+@media ( max-width : 707px) {
+	#home h1 {
+		font-size: 2rem;
+	}
+	.input-group select {
+		width: 300px;
+	}
+	#home p {
+		font-size: 1rem;
+	}
+
+	/* .card {
+        text-align: center;
+        min-height: auto;
+    } */
+}
+
+@media ( max-width :505px) {
+	.input-group select {
+		width: 200px;
+	}
+}
+
+@media ( max-width : 480px) {
+	/* .navbar-brand {
+        font-size: 18px;
+    } */
+	#home h1 {
+		font-size: 1.8rem;
+	}
+	.input-group select {
+		width: 150px;
+	}
+	.input-group button {
+		width: 100px;
+	}
+}
+
+@media ( max-width : 344px) {
+	.input-group select {
+		width: 100px;
+		font-size: 10px;
+	}
+	.input-group button {
+		width: 55px;
+		text-align: center;
+		font-size: 10px;
+	}
+	#events .container .row .card .card-body div {
+		display: block;
+	}
+	
+}
+
+footer {
+	background-color: #292f56;
+	padding: 2px;
+	text-align: center;
+	color: white;
+}
+</style>
+</head>
+<body>
+	<header>      
+       
+        <nav class="navbar navbar-expand-lg" id="navbar">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/EventHub/goBackToEventList"> <img src="assets/img/whiteVitLogo.png" alt="VIT logo" style="width:7rem;height: 3rem;" /></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+		 <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+        <a href="/EventHub/login"><button class="btn signin my-lg-0 my-3" type="button" >Login</button></a>
+      	</li>
+      	</ul>
+      </div>
+    </div>
+  </nav>
+       
+<!--         <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #3C8FD1; font-size:4rem;"> -->
+<!--             <div class="container-fluid"> -->
+<!--                 <a class="navbar-brand fw-bold" th:href="@{/goBackToEventList}"> -->
+<!-- 				<img src="/technovit/assets/img/technovit.jpeg" alt="vibrance logo" style="width:14%;" /> -->
+<!-- 				</a> -->
+<!--                      <div class="navbar-nav ml-auto"> -->
+                   
+<!--                        <a class="nav-link" th:href="@{/profile}" style="color:white; font-size:2rem;"> -->
+<!--                                 <span class="glyphicon glyphicon-user text-light"></span> &nbsp; <span th:text="${session.LOGGED_IN_USER_NAME_PARTICIPANT}"> &nbsp; </span> -->
+<!--                             </a> -->
+<!--                         <a class="btn btn-light text-light bg-danger mt-1 " type="button" th:href="@{/}"> -->
+<!--                                 &nbsp;Logout <i class="fa-solid fa-right-from-bracket"></i> -->
+<!--                             </a> -->
+                      
+<!--                 </div> -->
+<!--             </div> -->
+<!--         </nav> -->
+    </header>
+	<!-- navbar -->
+	<!-- Home -->
+	<form action="/EventHub/getByClubId"
+		method="POST">
+
+
+		<div id="home" class="text-center p-5">
+
+			<h1>VIT - Event Hub</h1>
+			<p>
+				<b>Tech, Talent, Trimuph, Festivity in one place</b>
+			</p>
+			<div class="input-group" id="search">
+				<div>
+					<select id="id" name="id" class="form-control">
+						<option value='0'>Select</option>
+						<option value="170" selected="selected">ChemFEST</option>
+						<option value="169">PhyFEST</option>
+						<option value="168">VLS MUN</option>
+						<option value="167">Legal AID</option>
+						<option value="166">Outreach Events</option>
+						<option value="171">Malayalam Literary Association(THANIMA)</option>
+						<option value="172">Nexus</option>
+						<option value="173">HAVOLTZ</option>
+						<option value="174">International Research Colloquium</option>
+						<option value="147">VITSOL INTERNATIONAL CONFERENCE-Presentation</option>
+						<option value="146">VITSOL INTERNATIONAL CONFERENCE-Participation</option>
+						<option value="145">VITSOL Debate Society</option>
+						<option value="144">VITFAM</option>
+						<option value="142">VITC Debate Society</option>
+						<option value="139">VIT LAW SCHOOL WORKSHOP</option>
+						<option value="138">VIT ACM WC</option>
+						<option value="137">VIT ACM SC</option>
+						<option value="136">Virtual FDP</option>
+						<option value="135">Virtual MDP</option>
+						<option value="134">Virtual International Conference</option>
+						<option value="133">Virtual Executive Development Program(EDP)</option>
+						<option value="132">VICFCNT</option>
+						<option value="131">TESSERACT</option>
+						<option value="129">Technical Talk</option>
+						<option value="126">Symposium</option>
+						<option value="125">SWC</option>
+						<option value="124">Summer Internship</option>
+						<option value="123">STTP</option>
+						<option value="122">Sports Mahotsav</option>
+						<option value="121">Sports Events</option>
+						<option value="17">VAC</option>
+						<option value="120">SPELLL-Workshop on Regional Fake</option>
+						<option value="119">SPELLL-Workshop on MMLoW</option>
+						<option value="118">SPELLL-Workshop on LC4</option>
+						<option value="117">SPELLL-Paper Registration</option>
+						<option value="116">SPELLL-Co-Author-Attendee</option>
+						<option value="115">Short Term Course</option>
+						<option value="114">SET Conference</option>
+						<option value="113">SESBT</option>
+						<option value="109">RTPDA</option>
+						<option value="107">RIACT</option>
+						<option value="106">Resonance</option>
+						<option value="105">RESEMM</option>
+						<option value="103">Pre VIBRANCE</option>
+						<option value="101">Pitch-A-Thon</option>
+						<option value="100">PECCON-Indian IEEE Authors</option>
+						<option value="99">PECCON-Indian Author</option>
+						<option value="98">PECCON-Foreign IEEE Authors</option>
+						<option value="97">PECCON-Foreign Authors</option>
+						<option value="96">PECCON-Deakin Authors</option>
+						<option value="95">PECCON</option>
+						<option value="94">Online Workshop</option>
+						<option value="93">Online FDP</option>
+						<option value="92">Odia Literary Association</option>
+						<option value="91">NCWE</option>
+						<option value="90">NCSET</option>
+						<option value="89">National Workshop</option>
+						<option value="88">National Seminar</option>
+						<option value="87">National Conference</option>
+						<option value="86">National Webinar</option>
+						<option value="85">Moot Court</option>
+						<option value="84">Money Heist</option>
+						<option value="83">METANOIA</option>
+						<option value="81">Marathi Literary Association</option>
+						<option value="79">Make-A-Thon</option>
+						<option value="77">IVCI - Indian Author</option>
+						<option value="76">IVCI - Foreign Author</option>
+						<option value="75">IVCI</option>
+						<option value="74">ISRANT</option>
+						<option value="73">IRMAS</option>
+						<option value="72">INTRA SPORTS FEST</option>
+						<option value="71">International Conference</option>
+						<option value="69">iMECHCON-IN-Student</option>
+						<option value="68">iMECHCON-IN-Industry</option>
+						<option value="67">iMECHCON-Foreign</option>
+						<option value="65">ICSBMRA</option>
+						<option value="64">ICRTAC-NonIEEE Members</option>
+						<option value="63">ICRTAC-International</option>
+						<option value="62">ICRTAC-Indian</option>
+						<option value="61">ICRTAC-IEEE Members</option>
+						<option value="60">ICRTAC</option>
+						<option value="59">IConACES</option>
+						<option value="56">ICLST</option>
+						<option value="55">ICITSD</option>
+						<option value="54">ICASSP-IEEE SPS NonMembers</option>
+						<option value="53">ICASSP-IEEE SPS Members</option>
+						<option value="52">Hostel Accomodation for Events</option>
+						<option value="50">Hindi Literary Association</option>
+						<option value="47">Guest Lecture</option>
+						<option value="46">GREENCON-Early Bird Registration</option>
+						<option value="42">Fresh-A-Thon</option>
+						<option value="39">FINANCE FEST</option>
+						<option value="37">Expo</option>
+						<option value="36">EnVITion</option>
+						<option value="34">EMES-Early Bird</option>
+						<option value="32">DITANS</option>
+						<option value="28">Custom IC Chip-VITians</option>
+						<option value="27">Custom IC Chip-NonVITians</option>
+						<option value="26">Conclave</option>
+						<option value="25">CARNIVAL</option>
+						<option value="24">AMMIE-Online</option>
+						<option value="23">AMMIE-Offline-InPerson</option>
+						<option value="22">Summit</option>
+						<option value="20">Hack-A-Thon</option>
+						<option value="19">Webinar</option>
+						<option value="18">Workshop</option>
+						<option value="16">VAP</option>
+						<option value="15">Seminar</option>
+						<option value="14">Management Development Program(MDP)</option>
+						<option value="13">Executive  Development  Program (EDP)</option>
+						<option value="12">Faculty  Development  Programme (FDP)</option>
+						<option value="11">Conference</option>
+						<option value="21">Plasma</option>
+						<option value="58">ICNCS-Virtual Mode</option>
+						<option value="57">ICNCS-Physical Mode</option>
+					</select>
+				</div>
+				<div>
+					<button class="btn signin" type="submit">Search</button>
+				</div>
+			</div>
+		</div>
+
+
+
+		<!-- Home -->
+		<!-- Events -->
+		<section id="events">
+			<div class="container my-5">
+
+				
+				<div class="row">
+					<input name="categoryType" value=""
+						style="display: none;" />
+					
+
+					<div class="event">
+						<h3 class="text-center m-3 noEvents">No Events Found</h3>
+					</div>
+				</div>
+
+			</div>
+
+
+		</section>
+	</form>
+	<!-- Events -->
+
+	<script>
+  	document.addEventListener("DOMContentLoaded", function () {
+  	    let eventTitle = document.getElementById("eventTitle");
+  	    let readMoreBtn = document.getElementById("readMoreBtn");
+
+  	    let fullText = eventTitle.textContent.trim();
+  	    if (fullText.length > 15) {
+  	        let truncatedText = fullText.substring(0, 15) + "...";
+  	        eventTitle.textContent = truncatedText;
+  	        readMoreBtn.style.display = "inline"; 
+
+  	        readMoreBtn.addEventListener("click", function () {
+  	            if (eventTitle.textContent.includes("...")) {
+  	                eventTitle.textContent = fullText;
+  	                readMoreBtn.textContent = "Read Less";
+  	            } else {
+  	                eventTitle.textContent = truncatedText;
+  	                readMoreBtn.textContent = "Read More...";
+  	            }
+  	        });
+  	    }
+  	});
+  	
+  	
+		$(document).ready(function() {
+			$('#eventTable').DataTable();
+		});
+		
+	    const input = document.getElementById('searchInput');
+	    const select = document.getElementById('mySelect');
+
+	    input.addEventListener('input', function () {
+	      const searchText = input.value.toLowerCase();
+
+	      // Iterate through each option in the select tag
+	      Array.from(select.options).forEach(option => {
+	        const optionText = option.text.toLowerCase();
+	        if (optionText.includes(searchText)) {
+	          option.style.display = ''; // Show matching options
+	        } else {
+	          option.style.display = 'none'; // Hide non-matching options
+	        }
+	      });
+	    });
+		
+	    
+	    function chooseEventType(chooseEventTypeid) {
+			var xhr = new XMLHttpRequest();
+			xhr.open("GET", "/EventHub/eventTypeList?chooseEventTypeid="
+					+ chooseEventTypeid, true);
+			xhr.onreadystatechange = function() {
+				if (xhr.readyState === 4 && xhr.status === 200) {
+					var data = JSON.parse(xhr.responseText);
+					$("#emptyEventTypeDiv").hide();
+					$("#vitianDiv").show();
+
+					// Get the memberList element
+					const memberList = document.getElementById('memberList');
+
+					// Clear the existing options in the dropdown
+					memberList.innerHTML = '<option value="" disabled selected>Select a member</option>';
+
+					// Populate the dropdown with the new data
+					var index = 0;
+					data.list.forEach(function(lists) {
+						const listItem = document.createElement('option');
+						listItem.textContent = lists.subCategory; // Assuming lists[0] contains the display value
+						listItem.value = lists.sNo;
+						// Use lists[0] as the value
+						memberList.appendChild(listItem);
+					});
+				}
+			};
+			xhr.send();
+		}
+		
+	</script>
+	<footer>
+		<div class="container-fluid text-center p-3 text-light">
+			<h5>&copy; 2025 All rights reserved | Software Development Cell - VIT Chennai - 600127</h5>
+		</div>
+	</footer>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
