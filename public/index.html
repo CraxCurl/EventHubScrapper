@@ -261,6 +261,14 @@
           </div>
         </div>
 
+        <!-- Register New User link – visible only for External User -->
+        <div id="register-new-user-hint" class="hidden" style="margin-top: 0.75rem; text-align: center; font-size: 0.85rem; color: var(--text-muted);">
+          New external user?
+          <button id="open-register-modal-btn" style="background:none;border:none;color:var(--primary);cursor:pointer;font-size:0.85rem;padding:0;text-decoration:underline;">
+            Register here
+          </button>
+        </div>
+
         <div class="filter-group" style="margin-top: 1rem;">
           <label for="login-username"><i class="fa-solid fa-user"></i> Username / VTOP ID</label>
           <input type="text" id="login-username" placeholder="VTOP ID or Nick Name" required>
@@ -274,6 +282,87 @@
         <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.5rem; justify-content: center;">
           <span>Log In</span>
         </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- External User Registration Modal -->
+  <div id="register-modal-ext" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-user-plus" style="color:var(--primary);"></i>&nbsp; Register as New User</h3>
+        <button id="register-modal-close" class="modal-close-btn">&times;</button>
+      </div>
+      <form id="external-register-form" class="modal-form">
+        <div id="register-error-alert" class="alert alert-danger hidden"></div>
+        <div id="register-success-view" class="hidden" style="text-align:center; padding: 1.5rem 0;">
+          <i class="fa-solid fa-envelope-circle-check" style="font-size:3rem; color:var(--primary); margin-bottom:1rem;"></i>
+          <h4 style="color:var(--text-main); margin-bottom:0.5rem;">Registration Successful!</h4>
+          <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">
+            Your account has been created. Your login credentials (password) have been sent to your registered email address. Please check your inbox.
+          </p>
+          <button type="button" id="go-to-login-btn" class="btn-primary" style="margin-top:1.5rem; width:100%; justify-content:center;">
+            <i class="fa-solid fa-right-to-bracket"></i> Go to Login
+          </button>
+        </div>
+        <div id="register-form-fields">
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">*Details used for certificates</p>
+
+          <div class="filter-group">
+            <label for="reg-name"><i class="fa-solid fa-user"></i> Participant Name</label>
+            <input type="text" id="reg-name" placeholder="Full Name (as on certificate)" required>
+          </div>
+
+          <div class="filter-group" style="margin-top:1rem;">
+            <label for="reg-participant-type"><i class="fa-solid fa-id-badge"></i> Participant Type</label>
+            <select id="reg-participant-type" required>
+              <option value="">-- Select Participant Type --</option>
+              <option value="19">UG Student - External</option>
+              <option value="20">PG Student - External</option>
+              <option value="16">Faculty - External</option>
+              <option value="17">Research Scholar - External</option>
+              <option value="5">Industry - External</option>
+              <option value="1">Academician - External</option>
+              <option value="21">Participation Only</option>
+              <option value="23">VIT Alumni</option>
+              <option value="2">Author - External</option>
+              <option value="3">Co-author - External</option>
+              <option value="7">Non-Author Participation - External</option>
+              <option value="8">Additional Author - External</option>
+              <option value="18">Non Teaching Staff - External</option>
+              <option value="12">Foreign Academician - External</option>
+              <option value="13">Foreign Author - External</option>
+              <option value="14">Foreign Industry Personnel - External</option>
+              <option value="15">Foreign Participant/Student - External</option>
+              <option value="22">Foreign Delegates</option>
+              <option value="24">EPJ Publications</option>
+            </select>
+          </div>
+
+          <div class="filter-group" style="margin-top:1rem;">
+            <label for="reg-username"><i class="fa-solid fa-at"></i> Create Username</label>
+            <input type="text" id="reg-username" placeholder="No spaces allowed" required>
+          </div>
+
+          <div class="filter-group" style="margin-top:1rem;">
+            <label for="reg-phone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+            <input type="tel" id="reg-phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+          </div>
+
+          <div class="filter-group" style="margin-top:1rem;">
+            <label for="reg-email"><i class="fa-solid fa-envelope"></i> E-Mail</label>
+            <input type="email" id="reg-email" placeholder="Your email address" required>
+          </div>
+
+          <div class="filter-group" style="margin-top:1rem;">
+            <label for="reg-college"><i class="fa-solid fa-building-columns"></i> College / Institution Name</label>
+            <input type="text" id="reg-college" placeholder="Your college or institution" required>
+          </div>
+
+          <button type="submit" id="register-submit-btn" class="btn-primary" style="width:100%; margin-top:1.5rem; justify-content:center;">
+            <span>Create Account</span>
+          </button>
+        </div>
       </form>
     </div>
   </div>

@@ -358,6 +358,18 @@ const loginModalClose = document.getElementById('login-modal-close');
 const directLoginForm = document.getElementById('direct-login-form');
 const loginErrorAlert = document.getElementById('login-error-alert');
 const authStatusContainer = document.getElementById('auth-status-container');
+const registerNewUserHint = document.getElementById('register-new-user-hint');
+
+// Show/hide the 'Register here' hint when External User is selected
+document.querySelectorAll('input[name="login-type"]').forEach(radio => {
+  radio.addEventListener('change', () => {
+    if (document.querySelector('input[name="login-type"]:checked').value === '2') {
+      registerNewUserHint.classList.remove('hidden');
+    } else {
+      registerNewUserHint.classList.add('hidden');
+    }
+  });
+});
 
 function openLoginModal() {
   loginErrorAlert.classList.add('hidden');
@@ -703,5 +715,93 @@ function setupEventListeners() {
   document.getElementById('create-team-form').addEventListener('submit', (e) => {
     e.preventDefault();
     alert("Team creation request submitted! (Since this requires an active registration callback on the VIT server, it will be completed on the official portal).");
+  });
+
+  // Register new external user modal
+  setupRegisterModalListeners();
+}
+// --- External Registration Modal ---
+const registerModalExt = document.getElementById('register-modal-ext');
+const registerModalClose = document.getElementById('register-modal-close');
+const externalRegisterForm = document.getElementById('external-register-form');
+const registerErrorAlert = document.getElementById('register-error-alert');
+const registerSuccessView = document.getElementById('register-success-view');
+const registerFormFields = document.getElementById('register-form-fields');
+
+function openRegisterModalExt() {
+  registerErrorAlert.classList.add('hidden');
+  registerSuccessView.classList.add('hidden');
+  registerFormFields.classList.remove('hidden');
+  externalRegisterForm.reset();
+  registerModalExt.classList.remove('hidden');
+}
+
+function closeRegisterModalExt() {
+  registerModalExt.classList.add('hidden');
+}
+
+async function handleRegisterSubmit(e) {
+  e.preventDefault();
+  registerErrorAlert.classList.add('hidden');
+
+  const regName = document.getElementById('reg-name').value.trim();
+  const participantType = document.getElementById('reg-participant-type').value;
+  const regNumber = document.getElementById('reg-username').value.trim();
+  const phoneNumber = document.getElementById('reg-phone').value.trim();
+  const regEmailRegister = document.getElementById('reg-email').value.trim();
+  const regCollege = document.getElementById('reg-college').value.trim();
+
+  const submitBtn = document.getElementById('register-submit-btn');
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
+
+  try {
+    const response = await fetch(`${API_BASE}/api/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ regName, participantType, regNumber, phoneNumber, regEmailRegister, regCollege })
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      // Show success state with email notification message
+      registerFormFields.classList.add('hidden');
+      registerSuccessView.classList.remove('hidden');
+    } else {
+      registerErrorAlert.textContent = result.error || 'Registration failed. Please try again.';
+      registerErrorAlert.classList.remove('hidden');
+    }
+  } catch (error) {
+    registerErrorAlert.textContent = 'Connection error: ' + error.message;
+    registerErrorAlert.classList.remove('hidden');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<span>Create Account</span>';
+  }
+}
+
+// Set up register modal listeners inside setupEventListeners
+function setupRegisterModalListeners() {
+  registerModalClose.addEventListener('click', closeRegisterModalExt);
+  registerModalExt.addEventListener('click', (e) => {
+    if (e.target === registerModalExt) closeRegisterModalExt();
+  });
+  externalRegisterForm.addEventListener('submit', handleRegisterSubmit);
+
+  // 'Register here' link inside login form
+  document.getElementById('open-register-modal-btn').addEventListener('click', () => {
+    closeLoginModal();
+    openRegisterModalExt();
+  });
+
+  // 'Go to Login' button after successful registration
+  document.getElementById('go-to-login-btn').addEventListener('click', () => {
+    closeRegisterModalExt();
+    // Pre-select External User tab
+    const extRadio = document.getElementById('login-ext');
+    extRadio.checked = true;
+    registerNewUserHint.classList.remove('hidden');
+    openLoginModal();
   });
 }

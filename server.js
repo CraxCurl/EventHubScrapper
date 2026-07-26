@@ -307,6 +307,37 @@ app.get('/api/clubs', async (req, res) => {
   }
 });
 
+// API for External User Registration (proxies EventHub createNewAccountDetails)
+app.post('/api/register', async (req, res) => {
+  const { regName, participantType, regNumber, phoneNumber, regEmailRegister, regCollege } = req.body;
+  console.log(`[API /api/register] Registration attempt for username: ${regNumber}`);
+
+  if (!regName || !participantType || !regNumber || !phoneNumber || !regEmailRegister || !regCollege) {
+    return res.status(400).json({ success: false, error: 'All fields are required.' });
+  }
+
+  try {
+    const params = new URLSearchParams({ regName, participantType, regNumber, phoneNumber, regEmailRegister, regCollege });
+    const registerUrl = `https://eventhubcc.vit.ac.in/EventHub/createNewAccountDetails?${params.toString()}`;
+    console.log(`[API /api/register] Calling: ${registerUrl}`);
+
+    const response = await axiosInstance.get(registerUrl);
+    const result = String(response.data).trim();
+    console.log(`[API /api/register] EventHub response: ${result}`);
+
+    if (result === '1') {
+      return res.json({ success: true, message: 'Account created successfully! Your login credentials have been sent to your registered email address.' });
+    } else if (result === '2') {
+      return res.status(409).json({ success: false, error: 'Email ID or Username already exists. Please try a different one.' });
+    } else {
+      return res.status(400).json({ success: false, error: 'Registration failed. Please check your details and try again.' });
+    }
+  } catch (error) {
+    console.error('[API /api/register] Error during registration:', error.message);
+    res.status(500).json({ success: false, error: 'Registration server error: ' + error.message });
+  }
+});
+
 // API for Direct Login
 app.post('/api/login', async (req, res) => {
   const { username, password, validateVitian } = req.body;
